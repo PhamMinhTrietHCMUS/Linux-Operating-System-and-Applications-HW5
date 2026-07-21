@@ -1,0 +1,11 @@
+# Real config files - keep out of Git (only commit *.env.example)
+*.env
+!*.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
