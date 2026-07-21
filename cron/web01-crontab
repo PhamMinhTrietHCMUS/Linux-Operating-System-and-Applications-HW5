@@ -1,0 +1,17 @@
+# ==============================================================================
+# Cron Schedule: web01-crontab
+# Target Host: web01 (Ubuntu Server 22.04 / CentOS Stream 9)
+# Instructions:
+#   To install for current user: crontab /path/to/web01-crontab
+#   Or copy to system cron directory: sudo cp web01-crontab /etc/cron.d/web01-ops
+# ==============================================================================
+
+# Explicit PATH definition to avoid classic cron minimal environment failures
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+SHELL=/bin/bash
+
+# Task 1: Health check script runs every 5 minutes (Change to */1 * * * * for grading test)
+*/5 * * * * echo "=== Cron health-check run at \$(date) ===" >> /home/triet/logs/health-check.log && /home/triet/web01-ops/health-check.sh >> /home/triet/logs/health-check.log 2>&1
+
+# Task 2 & 3: Automated backup script runs daily at 02:00 AM
+0 2 * * * echo "=== Cron backup run at \$(date) ===" >> /home/triet/logs/backup.log && /home/triet/web01-ops/backup.sh >> /home/triet/logs/backup.log 2>&1
